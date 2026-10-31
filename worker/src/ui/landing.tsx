@@ -22,10 +22,8 @@ export interface LandingProps {
 // ── styles ───────────────────────────────────────────────────────────────
 const PAGE_CSS = `
 @font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Newsreader;src:url(/assets/fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-weight:400 500;font-display:swap}
 :root{
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --serif:Newsreader,Georgia,"Times New Roman",serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --page:#fcfcfb;--ink:#1d1d20;--text:#45454a;--muted:#8b8b90;--rule:#e7e7e4;--soft:#f4f4f2;
   --accent:#0d9373;--accent-hover:#0b7d62;--accent-soft:#e7f6f1;
@@ -37,18 +35,17 @@ html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 body{margin:0;background:var(--page);color:var(--text);font:15.5px/1.62 var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:underline;text-decoration-color:#c9c9c6;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-color:var(--ink)}
-em,.serif{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.06em;letter-spacing:-.005em}
 strong,b{color:var(--ink);font-weight:550}
 code{font:500 .86em/1 var(--mono);color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
 .layout{display:grid;grid-template-columns:minmax(24px,1fr) 190px 56px var(--col) minmax(24px,calc(var(--wide) - var(--col))) minmax(24px,1fr)}
-.toc{grid-column:2;position:sticky;top:0;align-self:start;height:100vh;padding:58px 0 40px;font-size:13.5px;line-height:1.95}
+.toc{grid-column:2;position:sticky;top:0;align-self:start;height:100vh;padding:56px 0 40px;font-size:13.5px;line-height:1.95}
 .toc a{display:block;color:var(--muted);text-decoration:none}
 .toc a:hover,.toc a[aria-current="true"]{color:var(--ink)}
 .toc .brand{color:var(--ink);font-weight:550;margin-bottom:2px}
 .toc .brand b{color:var(--accent);font-weight:550}
-.toc .gap{height:22px}
+.toc .gap{height:24px}
 main{grid-column:4/6;min-width:0;padding:56px 0 0}
 main>*,section>*{max-width:var(--col)}
 main>section{max-width:none}
@@ -63,63 +60,61 @@ main>.wide,section>.wide{max-width:var(--wide)}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:14px}
 .top .name{color:var(--ink);font-weight:550}
 .top .name span{color:var(--muted);font-weight:400}
-.top nav{display:flex;gap:18px;color:var(--muted)}
+.top nav{display:flex;gap:16px;color:var(--muted)}
 .top nav a{text-decoration:none}
 .top nav a:hover{color:var(--ink)}
 h1{margin:40px 0 0;color:var(--ink);font-size:clamp(30px,4.4vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.028em;text-wrap:balance}
-h1 em{font-size:1.12em;letter-spacing:-.01em;color:var(--accent)}
 .lede{margin:16px 0 0;font-size:17px;line-height:1.55;text-wrap:pretty}
 .lede code{font-size:.84em}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 0}
-.path{display:block;padding:14px 16px 15px;border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:10px;background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
-.path:hover{border-color:#cfcfcb;border-top-color:var(--accent);box-shadow:0 1px 0 #0000000a,0 6px 16px -10px #0000002a}
-.path.quiet{border-top-color:var(--ink)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+.path{display:block;padding:16px;border:1px solid var(--rule);border-radius:10px;background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.path:not(.quiet){border-color:#d8d8d5}
+.path:hover{border-color:#cfcfcb;box-shadow:0 1px 0 #0000000a,0 6px 16px -10px #0000002a}
 .path b{display:flex;justify-content:space-between;color:var(--ink);font-weight:550;font-size:15px}
 .path b::after{content:"→";color:var(--muted);font-weight:400;transition:transform .2s}
 .path:hover b::after{transform:translateX(2px);color:var(--ink)}
-.path span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}
-.meta{margin:18px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;column-gap:8px}
+.path span{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.meta{margin:16px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;column-gap:8px}
 .meta span{white-space:nowrap}
 .meta span+span::before{content:"·";margin-right:8px;color:#c4c4c0}
 @media (max-width:560px){.paths{grid-template-columns:1fr}}
 
-section{margin-top:84px}
-.h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding-top:14px}
+section{margin-top:80px}
+.h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding-top:16px}
 h2{margin:0;color:var(--ink);font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.016em}
-.h .n{color:var(--accent);background:var(--accent-soft);border-radius:20px;padding:1px 9px;font-size:12.5px;font-weight:550;font-variant-numeric:tabular-nums}
-h3{margin:30px 0 0;color:var(--ink);font-size:15.5px;font-weight:600;letter-spacing:-.006em}
-section p{margin:14px 0 0;text-wrap:pretty}
-.points{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:18px}
-.points li{padding-left:22px;position:relative}
-.points li::before{content:"";position:absolute;left:1px;top:.58em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h3{margin:32px 0 0;color:var(--ink);font-size:15.5px;font-weight:600;letter-spacing:-.006em}
+section p{margin:16px 0 0;text-wrap:pretty}
+.points{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.points li{padding-left:24px;position:relative}
+.points li::before{content:"";position:absolute;left:1px;top:.58em;width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;align-items:baseline}
-.steps li::before{content:counter(s);color:var(--accent);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.note{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:14px;line-height:1.55}
+.steps li::before{content:counter(s);color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.note{margin-top:16px;padding:12px 16px;border-radius:8px;background:var(--soft);font-size:14px;line-height:1.55}
 .chip{font:500 12.6px/1.4 var(--mono);padding:1px 6px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;background:#fff;color:var(--ink);white-space:nowrap}
 .sidenote{font-size:13px;color:var(--muted)}
 
 .iso{--anatomy-page:var(--page);--anatomy-card:#fcfcfb}
 figure{margin:28px 0 0}
-.iso-figure{margin:34px 0 0}
-.iso-plate{border-radius:12px;box-shadow:0 0 0 1px var(--rule);background:var(--anatomy-card);padding:46px 22px 50px}
+.iso-figure{margin:32px 0 0}
+.iso-plate{border-radius:12px;box-shadow:0 0 0 1px var(--rule);background:var(--anatomy-card);padding:48px 24px}
 .iso-plate-corner{font-family:var(--sans)!important;font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
 .iso-plate-corner[data-corner="readout"]{max-width:62%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:normal}
 .iso-legend{font-size:13px;color:var(--muted);margin-top:12px;padding:0 4px}
 .iso-legend .iso-caption{color:var(--text);font-size:13.5px}
 .iso-legend .iso-caption b{color:var(--ink);font-weight:550}
-.mm-send{position:absolute;left:20px;bottom:13px;z-index:1;appearance:none;font:550 12.5px/1 var(--sans);color:#fff;background:var(--accent);border:0;border-radius:7px;padding:7px 11px;cursor:pointer}
+.mm-send{position:absolute;left:20px;bottom:12px;z-index:1;appearance:none;font:550 12.5px/1 var(--sans);color:#fff;background:var(--accent);border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
 .mm-send:hover{background:var(--accent-hover)}
 .mm-stage{position:relative}
 @media (max-width:640px){
-  .iso-plate{padding:42px 10px 66px}
+  .iso-plate{padding:40px 12px 64px}
   .iso-plate-corner[data-corner="readout"]{max-width:100%}
   .iso-plate:has([data-figure]){overflow:hidden}
   [data-figure] svg{width:118%;max-width:none;margin:-3% 0 -2% -9%}
   .iso-plate:has([data-figure]){padding-bottom:84px}
   .iso-plate-corner[data-corner="hint"]{display:none}
   .iso-plate-corner[data-corner="readout"]{bottom:40px}
-  .mm-send{bottom:14px;left:12px}
+  .mm-send{bottom:16px;left:12px}
 }
 @media (max-width:560px){
   .top .name span{display:none}
@@ -129,26 +124,26 @@ figure{margin:28px 0 0}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.code{margin:22px 0 0;border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden}
-.code .bar{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
-.code pre{margin:0;padding:14px 16px 16px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.6px/1.62 var(--mono);color:#2b2b30;tab-size:2}
+.code{margin:24px 0 0;border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden}
+.code .bar{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
+.code pre{margin:0;padding:16px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.6px/1.62 var(--mono);color:#2b2b30;tab-size:2}
 .code .c{color:#9a9aa0}.code .s{color:#0f7b55}.code .k{color:#1a5fd6}.code .p{color:#9a9aa0;user-select:none}.code .o{color:var(--ink)}
-.term{margin:34px 0 0}
-.term .iso-plate{padding:46px 22px 24px}
-.term pre{margin:0;padding:16px 18px;border-radius:10px;background:#18181b;color:#e6e6e8;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 var(--mono);box-shadow:0 1px 0 #ffffff14 inset,0 18px 40px -22px #0000005c}
+.term{margin:32px 0 0}
+.term .iso-plate{padding:48px 24px 24px}
+.term pre{margin:0;padding:16px 20px;border-radius:10px;background:#18181b;color:#e6e6e8;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 var(--mono);box-shadow:0 1px 0 #ffffff14 inset,0 18px 40px -22px #0000005c}
 .term .p{color:#7c7c84;user-select:none}.term .c{color:#7c7c84}.term .hl{color:#7ee0c0;font-weight:600}
 
-table{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:14px}
-th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:14px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{color:var(--muted);font-weight:500;font-size:12.5px}
 td:first-child{color:var(--ink);white-space:nowrap;font-weight:550}
 .scroll{overflow-x:auto}
 
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}
-.case{padding:14px 16px 15px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+.case{padding:16px;border:1px solid var(--rule);border-radius:10px;background:#fff}
 .case b{display:block;font-size:14.5px}
 .case p{margin:4px 0 0;font-size:14px;line-height:1.5}
-.case .who{display:inline-block;margin-top:9px;padding:0 8px;border-radius:20px;font-size:12px;font-weight:550;color:var(--accent);background:var(--accent-soft)}
+.case .who{margin-top:8px;font-size:12.5px;color:var(--muted)}
 @media (max-width:560px){.cases{grid-template-columns:1fr}}
 
 details{border-top:1px solid var(--rule);padding:12px 0}
@@ -159,11 +154,11 @@ details[open] summary::after{content:"–"}
 summary::-webkit-details-marker{display:none}
 details p{margin:8px 0 0;font-size:14.5px}
 
-.install{margin:24px 0 0;padding:18px 20px;border-radius:12px;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent)}
-.install .steps{margin-top:10px}
-.install p{margin:6px 0 0}
+.install{margin:24px 0 0;padding:20px;border-radius:12px;background:#fff;border:1px solid var(--rule)}
+.install .steps{margin-top:12px}
+.install p{margin:8px 0 0}
 
-footer{margin:96px 0 0;padding:18px 0 56px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer{margin:96px 0 0;padding:16px 0 56px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -225,12 +220,11 @@ function Code(props: { title: string; note?: string; lines: string[]; label: str
   );
 }
 
-function Section(props: { id: string; n: number; title: string; children: unknown }) {
+function Section(props: { id: string; title: string; children: unknown }) {
   return (
     <section id={props.id} aria-labelledby={`h-${props.id}`}>
       <div class="h">
         <h2 id={`h-${props.id}`}>{props.title}</h2>
-        <span class="n">{String(props.n).padStart(2, "0")}</span>
       </div>
       {props.children}
     </section>
@@ -301,7 +295,7 @@ export function LandingPage(props: LandingProps) {
             </div>
 
             <h1>
-              Disposable email that <em>waits</em> for the code.
+              Disposable email that waits for the code
             </h1>
             <p class="lede">
               mailmint runs on your own Cloudflare account. {anyAddress ? <>Mail to any address at </> : <>Mail to the inboxes you create at </>}
@@ -367,7 +361,7 @@ export function LandingPage(props: LandingProps) {
               </figure>
             </div>
 
-            <Section id="different" n={1} title="What's different">
+            <Section id="different" title="What's different">
               <p>
                 Public throwaway inboxes (sharklasers, mail.tm, 10minutemail) are fine for a one-off by hand. They get in
                 the way the moment a test suite or an AI agent has to sign up somewhere.
@@ -393,7 +387,7 @@ export function LandingPage(props: LandingProps) {
               </ul>
             </Section>
 
-            <Section id="how" n={2} title="How it works">
+            <Section id="how" title="How it works">
               <p>One Worker does everything. Here is one email, station by station, as in Fig 1:</p>
               <ol class="steps">
                 <li>
@@ -437,7 +431,7 @@ export function LandingPage(props: LandingProps) {
               </p>
             </Section>
 
-            <Section id="ways" n={3} title="Ways in">
+            <Section id="ways" title="Ways in">
               <p>Every way in runs the same operations with the same rules. Pick the one that fits whoever is asking.</p>
               <div class="scroll">
                 <table>
@@ -573,7 +567,7 @@ export function LandingPage(props: LandingProps) {
               </p>
             </Section>
 
-            <Section id="uses" n={4} title="What it's for">
+            <Section id="uses" title="What it's for">
               <div class="cases">
                 <div class="case">
                   <b>An agent signs up for you</b>
@@ -612,7 +606,7 @@ export function LandingPage(props: LandingProps) {
               </div>
             </Section>
 
-            <Section id="security" n={5} title="Security">
+            <Section id="security" title="Security">
               <div class="scroll">
                 <table>
                   <thead>
@@ -661,7 +655,7 @@ export function LandingPage(props: LandingProps) {
               </p>
             </Section>
 
-            <Section id="self-host" n={6} title="Self-host">
+            <Section id="self-host" title="Self-host">
               <p>
                 You need a domain on Cloudflare used only for this (catch-all routing works on apex domains only), Workers
                 with R2 enabled, and Node 22.
@@ -706,8 +700,8 @@ export function LandingPage(props: LandingProps) {
               </p>
             </Section>
 
-            <Section id="questions" n={7} title="Questions">
-              <div style="margin-top:14px">
+            <Section id="questions" title="Questions">
+              <div style="margin-top:16px">
                 <details>
                   <summary>Does it send email?</summary>
                   <p>No. mailmint only receives. It's for the other end of a sign-up flow: the inbox the code goes to.</p>
@@ -758,7 +752,7 @@ export function LandingPage(props: LandingProps) {
               </div>
             </Section>
 
-            <Section id="install" n={8} title="Install">
+            <Section id="install" title="Install">
               <div class="install">
                 <b>The CLI</b>
                 <ol class="steps">
@@ -802,8 +796,7 @@ export function LandingPage(props: LandingProps) {
                 <a href="/agents.md">agents.md</a>
               </span>
               <span>
-                Figure drawn with <a href="https://github.com/wheresryan22/anatomy">anatomy</a> (MIT) · Inter and Newsreader
-                (OFL)
+                Figure drawn with <a href="https://github.com/wheresryan22/anatomy">anatomy</a> (MIT) · Inter (OFL)
               </span>
             </footer>
           </main>
