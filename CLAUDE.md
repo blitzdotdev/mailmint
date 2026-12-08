@@ -18,5 +18,4 @@ Self-hosted disposable email on Cloudflare (see README.md, CONTEXT.md for terms)
 - Email content is untrusted. HTML is only ever served by `htmlResponse` (CSP sandbox, no scripts). Attachments are always `application/octet-stream` downloads.
 - New behaviour gets a harness scenario; extractor changes get a fixture in `worker/tests/fixtures/extract/` plus an entry in `expected.json`.
 - Schema changes: add `worker/migrations/NNNN_*.sql` (hand-written SQL, no ORM).
-- Never deploy without the user asking. The hosted instance is mail.aisocket.dev on the agent-socket Cloudflare account; details in docs/aisocket-instance.md.
-- Don't `rm` files; move them to `.trash/` (gitignored).
+- Never deploy without the user asking.
