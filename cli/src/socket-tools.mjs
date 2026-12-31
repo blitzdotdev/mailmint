@@ -57,6 +57,15 @@ function need(obj, key) {
   return obj[key];
 }
 
+/** The API's words for what every app on Agent Socket calls the same (docs/tool-calls.md there). Others pass as they are. */
+const SHARED_CODES = {
+  invalid_request: "bad_input",
+  unauthorized: "token_invalid",
+  forbidden: "not_allowed",
+  payload_too_large: "body_too_large",
+  internal: "handler_error",
+};
+
 /**
  * Tools for the agent-socket SDK. `api(method, path, body?)` calls the mailmint API
  * (paths relative to /v1 or /admin/api) and resolves to parsed JSON, or rejects with an
@@ -69,7 +78,7 @@ export function buildTools(api) {
     } catch (error) {
       return {
         status: error.status ?? 500,
-        body: { error: { code: error.code ?? "internal", message: error.message ?? "failed" } },
+        body: { error: { code: SHARED_CODES[error.code ?? "internal"] ?? error.code, message: error.message ?? "failed" } },
       };
     }
   };
@@ -127,7 +136,7 @@ export function buildTools(api) {
       input_schema: { type: "object", required: ["id"], properties: { id: int } },
       handler: wrap((b) => {
         const id = Number(b.id);
-        if (!Number.isInteger(id) || id < 1) return { status: 400, body: { error: { code: "invalid_request", message: '"id" must be a message id' } } };
+        if (!Number.isInteger(id) || id < 1) throw Object.assign(new Error('"id" must be a message id'), { status: 400, code: "invalid_request" });
         return api("GET", `/messages/${id}`);
       }),
     },
