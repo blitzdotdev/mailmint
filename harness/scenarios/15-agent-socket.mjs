@@ -72,7 +72,11 @@ export default async function (t) {
     assert.equal(listed.json.messages.length, 1);
     const bad = await call("/wait_for_email", {});
     assert.equal(bad.status, 400);
-    assert.equal(bad.json.error.code, "invalid_request");
+    assert.equal(bad.json.error.code, "bad_input", "the CLI's own check");
+    const badId = await call("/read_message", { id: "x" });
+    assert.deepEqual([badId.status, badId.json.error.code], [400, "bad_input"]);
+    const badTtl = await call("/create_inbox", { ttl_hours: -1 });
+    assert.deepEqual([badTtl.status, badTtl.json.error.code], [400, "bad_input"], "the API's check, in the shared word");
     const del = await call("/delete_inbox", { address });
     assert.equal(del.json.deleted, address);
     assert.match(stderr, /\/wait_for_email/, "CLI logs tool calls");
